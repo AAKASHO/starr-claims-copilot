@@ -1,0 +1,9 @@
+# On-prem install: docker compose up --build   ->  http://localhost:8000/workbench  (officer / officer123)
+services:
+  copilot:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [.env]
+    volumes: ["copilot-data:/data"]
+volumes:
+  copilot-data:

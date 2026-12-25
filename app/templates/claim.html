@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% block body %}
+{% set res = c.result %}
+{% if c.status in ('queued','processing') %}<meta http-equiv="refresh" content="3">{% endif %}
+<h3>Claim {{c.claim_id}} · policy {{c.policy_number}}
+ <span class="pill {{c.status}}">{{c.status}}</span> <small>{{c.progress}}</small></h3>
+{% if c.status == 'failed' %}<div class="card flag">Failed after retries: {{c.error}}</div>{% endif %}
+{% if res %}
+<div class="card">
+ <b>Automated decision:</b> <span class="pill {{res.decision}}">{{res.decision}}</span> · payable <b>₹{{'{:,}'.format(res.payable_amount)}}</b>
+ · claim type <b>{{res.claim_type}}</b> · rules <b>{{res.adjudication.rules_version if res.adjudication else '-'}}</b><br>
+ <small>Reason: {{res.reason}}</small>
+ {% if res.llm_explanation %}<p><small>Summary: {{res.llm_explanation}}</small></p>{% endif %}
+ {% if res.fraud_flags %}<p class="flag">Fraud / quality flags: {{res.fraud_flags|join(', ')}}</p>
+  {% for k,v in res.fraud_evidence.items() %}<small>• {{k}}: {{v|join('; ')}}</small><br>{% endfor %}{% endif %}
+ {% if c.officer_decision %}<p><b>Officer:</b> {{c.officer_decision}} ₹{{c.officer_payable}} — {{c.officer_reason}}</p>{% endif %}
+ {% if c.core_ref %}<p>Core reference <b>{{c.core_ref}}</b> · core status <b>{{c.core_status}}</b></p>{% endif %}
+</div>
+<div class="grid"><div>
+<div class="card"><b>Extracted fields</b> <small>(click the source to see the page)</small>
+<table>
+{% set f = res.extracted %}{% set s = res.sources %}
+{% for label,key in [('Patient','patient_name'),('Admission date','admission_date'),('Discharge date','discharge_date'),('Diagnosis','diagnosis'),('Procedure','procedure'),('Total billed','total_billed')] %}
+<tr><td>{{label}}</td><td>{{f[key]}}</td><td>{% if s[key] %}<a class="src" href="#" onclick="show('{{c.id}}','{{s[key].file}}',{{s[key].page}});return false">{{s[key].file}} p{{s[key].page}}</a>{% endif %}</td></tr>
+{% endfor %}
+<tr><td>Hospital network</td><td colspan="2">
+ {% if c.network is none %}<span class="flag">unknown</span>{% elif c.network %}network{% else %}non-network{% endif %}
+ <form method="post" action="/workbench/claims/{{c.id}}/network" style="display:inline">
+ <select name="network"><option value="yes">network</option><option value="no">non-network</option></select><button>Set &amp; re-adjudicate</button></form></td></tr>
+</table></div>
+<div class="card"><b>Line-by-line payable</b>
+{% if res.adjudication %}<table><tr><th>Item</th><th>Billed</th><th>Payable</th><th>Reason</th><th>Clause</th></tr>
+{% for l in res.adjudication.lines %}<tr><td>{{l.label}}</td><td>{{'{:,.0f}'.format(l.billed)}}</td><td>{{'{:,.0f}'.format(l.payable)}}</td><td>{{l.reason}}</td><td>{{l.clause or ''}}</td></tr>{% endfor %}</table>
+{% for n in res.adjudication.notes %}<small>• {{n}}</small><br>{% endfor %}
+<p><b>Co-pay applied: {{(res.adjudication.copay_pct*100)|round|int}}%</b> · Total payable ₹{{'{:,}'.format(res.payable_amount)}}</p>{% endif %}</div>
+{% if res.citations %}<div class="card"><b>Policy citations</b>
+{% for ct in res.citations %}<p><small><b>{{ct.plan}} clause {{ct.clause}}</b>: {{ct.text}}</small></p>{% endfor %}</div>{% endif %}
+<div class="card"><b>Officer action</b>
+<form method="post" action="/workbench/claims/{{c.id}}/approve" style="display:inline"><button>Confirm automated decision</button></form>
+<form method="post" action="/workbench/claims/{{c.id}}/override">
+ Decision <select name="decision">{% for d in ['approve','partial','reject','query'] %}<option>{{d}}</option>{% endfor %}</select>
+ Payable ₹ <input name="payable" type="number" value="{{res.payable_amount}}" required>
+ Reason <input name="reason" required size="40" placeholder="required, logged"><button>Override</button></form>
+{% if core %}<form method="post" action="/workbench/claims/{{c.id}}/push" style="display:inline"><button>Push decision to core (SOAP)</button></form>
+<form method="post" action="/workbench/claims/{{c.id}}/reconcile" style="display:inline"><button>Reconcile status</button></form>{% endif %}
+</div></div>
+<div><div class="card"><b>Source page</b> <small id="cap"></small><br><img id="viewer" alt="click a field source"></div>
+<div class="card"><b>Pages ({{res.pages|length}})</b><small><br>{% for p in res.pages %}<a href="#" onclick="show('{{c.id}}','{{p.file}}',{{p.page}});return false">{{p.file}} p{{p.page}}</a> — {{p.type}}<br>{% endfor %}</small></div></div></div>
+<script>function show(id,f,p){document.getElementById('viewer').src='/workbench/claims/'+id+'/page/'+encodeURIComponent(f)+'/'+p;document.getElementById('cap').textContent=f+' p'+p}</script>
+{% endif %}
+<div class="card"><b>Audit trail</b><table><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr>
+{% for a in audit %}<tr><td>{{a.t}}</td><td>{{a.actor}}</td><td>{{a.action}}</td><td><small>{{a.detail}}</small></td></tr>{% endfor %}</table></div>
+{% endblock %}

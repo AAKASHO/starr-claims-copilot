@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Starr Claims Copilot</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:0;color:#1b2430;background:#f5f7fa}
+header{background:#12355b;color:#fff;padding:10px 20px;display:flex;gap:20px;align-items:center}
+header a{color:#cfe3ff;text-decoration:none} main{padding:18px 20px;max-width:1300px;margin:auto}
+table{border-collapse:collapse;width:100%;background:#fff} th,td{border:1px solid #dde3ea;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7} .pill{padding:2px 8px;border-radius:10px;color:#fff;font-size:12px}
+.approve{background:#2e8b57}.partial{background:#d98e04}.reject{background:#c0392b}.query{background:#6c5ce7}
+.queued,.processing{background:#7f8c8d}.ready{background:#2e8b57}.failed{background:#c0392b}
+.card{background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px} .kpi{display:inline-block;margin-right:22px}.kpi b{font-size:20px;display:block}
+input,select,textarea,button{font:inherit;padding:5px 8px} button{cursor:pointer}
+.flag{color:#c0392b;font-weight:600} small{color:#59667a} a.src{font-size:12px}
+img#viewer{max-width:100%;border:1px solid #ccd}
+</style></head><body>
+<header><b>Starr Health · Claims Copilot</b><a href="/workbench">Queue</a><a href="/workbench/audit">Audit log</a></header>
+<main>{% block body %}{% endblock %}</main></body></html>

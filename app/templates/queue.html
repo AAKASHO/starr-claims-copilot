@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+ <span class="kpi"><b>{{m.total}}</b>claims</span><span class="kpi"><b>{{m.queued}}</b>in queue</span>
+ <span class="kpi"><b>{{m.ready}}</b>ready</span><span class="kpi"><b>{{m.failed}}</b>failed</span>
+ <span class="kpi"><b>{{m.avg_turnaround_s if m.avg_turnaround_s is not none else '-'}}s</b>avg turnaround</span>
+ <span class="kpi"><b>{{m.overridden}}</b>officer overrides/confirmations</span>
+ {% for d,n in m.by_decision.items() %}<span class="kpi"><b>{{n}}</b>{{d}}</span>{% endfor %}
+</div>
+<div class="card"><b>New claim</b>
+<form method="post" action="/workbench/upload" enctype="multipart/form-data">
+ Claim id <input name="claim_id" required size="10"> Policy no <input name="policy_number" required size="12">
+ Hospital network <select name="network"><option value="unknown">unknown (officer sets)</option><option value="yes">network</option><option value="no">non-network</option></select>
+ <input type="file" name="files" multiple required> <button>Upload &amp; queue</button></form></div>
+<table><tr><th>Claim</th><th>Policy</th><th>Status</th><th>Decision</th><th>Payable ₹</th><th>Type</th><th>Flags</th><th>Officer</th><th>Created</th></tr>
+{% for r in rows %}<tr><td><a href="/workbench/claims/{{r.id}}">{{r.claim_id}}</a></td><td>{{r.policy_number}}</td>
+<td><span class="pill {{r.status}}">{{r.status}}</span> <small>{{r.progress}}</small></td>
+<td>{% if r.decision %}<span class="pill {{r.decision}}">{{r.decision}}</span>{% endif %}</td><td>{{r.payable}}</td><td>{{r.claim_type or ''}}</td>
+<td></td><td>{{r.officer_decision or ''}}</td><td>{{r.created|int}}</td></tr>{% endfor %}</table>
+<h4>Recent test-hook claims</h4>
+<table><tr><th>Claim</th><th>Status</th><th>Decision</th><th>Payable ₹</th><th>Type</th></tr>
+{% for r in ev %}<tr><td><a href="/workbench/claims/{{r.id}}">{{r.claim_id}}</a></td><td>{{r.status}}</td><td>{{r.decision or ''}}</td><td>{{r.payable}}</td><td>{{r.claim_type or ''}}</td></tr>{% endfor %}</table>
+{% endblock %}

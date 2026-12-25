@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: starr-claims-copilot
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: CORE_URL
+        value: https://d1zpa9eaxy19y4.cloudfront.net
+      - key: CORE_USER
+        value: sandbox
+      - key: CORE_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: WORKBENCH_PASSWORD
+        sync: false
+      - key: EVAL_HOOK_ENABLED
+        value: "1"
