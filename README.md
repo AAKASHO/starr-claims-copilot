@@ -24,7 +24,7 @@ the gold value is 17 Oct. It is correctly flagged `impossible_dates` and sent to
 |---|---|---|
 | 7 new own cases: day-care, non-network, both, 31 Dec / 1 Jan boundary | 1/7 | **7/7** |
 | Gold set payable exact / decision accuracy | 20/20 · 20/20 | 20/20 · 20/20 (no regression) |
-| Unit tests (`pytest`) | 0 for v2 | 26 passing |
+| Unit tests (`pytest`) | 0 for v2 | 31 passing |
 
 ## Run it
 ```bash

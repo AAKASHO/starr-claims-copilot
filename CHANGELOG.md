@@ -17,7 +17,7 @@ the queue (and any re-processed late) get exactly the same result as before.
   co-pay (Smart 10% at 61+, Senior 20%), applied after all other deductions and capped at 30% in total.
   The test hook's `"network"` flag drives it; in the workbench the officer sets it when it is unknown.
 - Test hook result now includes `"claim_type": "inpatient" | "daycare"`. Nothing else in the hook changed.
-- 26 unit tests including the 31 Dec 2026 / 1 Jan 2027 boundary; 7 new eval cases (`evals/cr_eval.py`).
+- 31 unit tests including the 31 Dec 2026 / 1 Jan 2027 boundary; 7 new eval cases (`evals/cr_eval.py`).
 
 ### Behaviour decisions to confirm with the client
 - Network status **unknown** applies no extra 15% (the officer must set it; the workbench highlights it).
