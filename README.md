@@ -64,10 +64,11 @@ Enabled with `EVAL_HOOK_ENABLED=1` (default on; set `0` to disable).
   (`evals/members.json`). The push/reconcile path is covered by design (idempotent RequestId, retry, re-login) but check its status on the deployed workbench.
 - Hospital network registry is empty: network status comes from the hook flag or the officer. Unknown applies no extra co-pay.
 - Hidden-claim accuracy beyond the 20 gold claims is unmeasured; across all 60 supplied claims the engine flags
-  5 totals mismatches, 2 duplicate bills, 3 name/age mismatches and 1 impossible date, and I have not hand-verified each of the 40 non-gold claims.
+  11 claims (6 total mismatches, 2 duplicate bills, 2 name/age mismatches, 1 impossible date) and decides 26 partial / 15 approve / 11 query / 8 reject.
+  The 40 non-gold claims have not been hand-verified.
 - SQLite + in-process queue = single node. Fine for the demo, not for 40,000 claims/month (see ARCHITECTURE trade-offs).
 
 ## AI usage log
-Built with Claude (Anthropic) as a pair-programmer over Dec 25-27 2026. Claude wrote the first drafts of the OCR/extraction
-code, rules engine, SOAP adapter, workbench and tests; I (the author) chose the architecture split (LLM never decides a number),
-reviewed and ran everything, and verified the rule arithmetic against the policy wordings and the gold set. Tesseract does OCR; no model call is made on the evaluated path.
+Written with Claude (Anthropic) at the author's direction, 25-27 Dec 2026: Claude drafted the OCR/extraction code, rules engine, SOAP adapter,
+workbench, tests and docs; the author approved the plan and the design split (the LLM never decides a number). Tesseract does the OCR and no
+model call is made on the evaluated path. `docs/WALKTHROUGH.md` explains every module and the likely review questions.
