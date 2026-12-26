@@ -4,8 +4,8 @@ AI-first claims copilot for a health insurer (India AI Open, Round 2, Forward De
 Documents in -> extracted fields with source pages -> deterministic adjudication with a reason and policy clause on every line ->
 fraud signals -> officer workbench -> idempotent push to the legacy SOAP core -> audit trail and evals.
 
-**Live:** <LIVE_URL> · workbench `/workbench` · health `/healthz`
-**Test logins:** workbench user `officer` / password `officer123` (HTTP basic; change with `WORKBENCH_USER`/`WORKBENCH_PASSWORD`).
+**Live:** https://starr-claims-copilot-u6fr.onrender.com · workbench `/workbench` · health `/healthz`
+**Test logins:** workbench user `officer` / password `officer48` on the live deployment (`officer123` is the local default; HTTP basic; change with `WORKBENCH_USER`/`WORKBENCH_PASSWORD`).
 
 ## Results (gold set of 20 claims, reproducible: `python -m evals.run_evals -v`)
 | Metric | Result |
