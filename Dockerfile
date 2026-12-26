@@ -8,6 +8,7 @@ COPY app app
 COPY policies policies
 COPY evals evals
 COPY tests tests
+ENV OMP_THREAD_LIMIT=1 WORKERS=1
 ENV DATABASE_PATH=/data/starr.db FILES_DIR=/data/files OCR_CACHE_DIR=/data/ocr_cache PAGE_CACHE_DIR=/data/pages
 RUN mkdir -p /data
 EXPOSE 8000
