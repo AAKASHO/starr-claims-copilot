@@ -9,4 +9,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping /healthz
-        run: curl -fsS --max-time 90 --retry 3 --retry-delay 10 https://starr-claims-copilot-u6fr.onrender.com/healthz
+        run: curl -fsS --max-time 90 --retry 8 --retry-delay 30 https://starr-claims-copilot-u6fr.onrender.com/healthz
