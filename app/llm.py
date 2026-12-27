@@ -14,7 +14,7 @@ import os
 import httpx
 
 KEY = os.environ.get("GEMINI_API_KEY", "")
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
 BASE = os.environ.get("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta")
 USAGE = {"calls": 0, "in_tokens": 0, "out_tokens": 0}
 # rough INR per 1M tokens for the cost metric (Gemini Flash list price x 85 INR/USD, input/output)
